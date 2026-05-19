@@ -1,0 +1,18 @@
+% ai lab prolog codes
+
+fact(0, 1).
+fact(N, R) :-
+    N > 0,
+    N1 is N - 1,
+    fact(N1, R1),
+    R is N * R1.
+
+len([],0).
+len([_|T],L):-
+    len(T,Lt),
+    L is Lt+1.
+
+revlist([], []).
+revlist([H|T], RL) :-
+    revlist(T, RT),
+    append(RT, [H], RL).
